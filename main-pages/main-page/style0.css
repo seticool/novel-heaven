@@ -547,3 +547,29 @@ body {
         font-size: 12px;
     }
 }
+
+/* RESPONSIVE IMPROVEMENTS — tablets and phones */
+@media (max-width: 900px) {
+  .navbar { flex-wrap: wrap; gap: 16px; }
+  .links { flex-wrap: wrap; gap: 14px 20px; font-size: clamp(14px, 2vw, 18px); }
+  .nav-button { font-size: clamp(16px, 2.4vw, 21px); }
+  .nav-panel { max-width: min(90vw, 320px); }
+  .header, .hero-content { min-width: 0; }
+  .header h1 { overflow-wrap: anywhere; }
+}
+@media (max-width: 600px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .navbar { width: 100%; padding: 14px 5%; flex-direction: column; align-items: center; gap: 12px; }
+  .links { width: 100%; justify-content: center; gap: 10px 16px; font-size: 14px; }
+  .nav-button { font-size: 16px; }
+  .logo { font-size: 25px; text-align: center; }
+  .line { width: 90%; }
+  .header { width: 100%; padding: 30px 6% 38px; }
+  .header h1 { font-size: clamp(38px, 11vw, 52px); line-height: 1.05; }
+  .header h2 { font-size: clamp(17px, 5vw, 21px); }
+  .hero-content, .hero-note { width: 100%; }
+  .hero-animation { max-width: 78vw; max-height: 78vw; }
+  .home-panel, .about-panel, .cart-panel { width: min(84vw, 280px); max-width: calc(100vw - 32px); }
+  .nav-panel { left: 50%; transform: translateX(-50%); }
+  img, video, svg, canvas { max-width: 100%; }
+}

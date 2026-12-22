@@ -476,3 +476,27 @@ body {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* RESPONSIVE IMPROVEMENTS — narrow phones */
+@media (max-width: 600px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .intro { width: 100%; min-width: 0; }
+  .intro h1 { font-size: clamp(54px, 15vw, 76px); overflow-wrap: anywhere; }
+  .intro-top, .intro-bottom { flex-wrap: wrap; gap: 8px 14px; }
+  .intro-image { max-width: 58vw; max-height: 58vw; }
+  .collection { padding-left: 5%; padding-right: 5%; }
+  .collection-heading { gap: 12px; }
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .book { min-width: 0; }
+  .cover { width: 100%; }
+  .book-info h2 { overflow-wrap: anywhere; }
+  .green-content h2 { font-size: clamp(42px, 12vw, 60px); overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .intro { padding-left: 5%; padding-right: 5%; }
+  .intro h1 { font-size: 54px; }
+  .book-grid { column-gap: 10px; }
+  .cover { height: 180px; }
+  .book-info h2 { font-size: 16px; }
+}
