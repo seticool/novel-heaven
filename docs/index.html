@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novel Heaven</title>
+    <link rel="stylesheet" href="style0.css">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="links">
+
+            <!-- HOME -->
+            <div class="nav-item">
+                <button class="nav-button" id="homeButton" type="button"
+                        aria-expanded="false" aria-controls="homePanel">
+                    Home
+                </button>
+
+                <div class="nav-panel home-panel" id="homePanel">
+                    <div class="calendar">
+                        <div class="calendar-heading">
+                            <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
+                            <span id="monthYear"></span>
+                            <button type="button" id="nextMonth" aria-label="Next month">›</button>
+                        </div>
+
+                        <div class="calendar-days">
+                            <span>Su</span><span>Mo</span><span>Tu</span>
+                            <span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                        </div>
+                        <div class="calendar-dates" id="calendarDates"></div>
+                    </div>
+
+                    <div class="home-options">
+                        <a href="../exploring-page/bookstore.html#bestsellers">Bestsellers</a>
+                        <a href="../exploring-page/bookstore.html#genres">Explore Genres</a>
+                        <a href="../exploring-page/bookstore.html#community">Community</a>
+                        <a href="../exploring-page/bookstore.html#contact">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABOUT -->
+            <div class="nav-item about-menu">
+                <button class="nav-button" type="button">About</button>
+                <div class="nav-panel about-panel">
+                    <span class="about-label">WELCOME TO</span>
+                    <h3>Novel Heaven</h3>
+                    <p>
+                        A cozy little place for book lovers.
+                        Discover pre-loved novels, explore
+                        different genres and give old books
+                        a new story.
+                    </p>
+                    <a href="../exploring-page/bookstore.html#contact">Get in touch ↗</a>
+                </div>
+            </div>
+
+            <!-- COMMUNITY -->
+            <a href="../exploring-page/bookstore.html#community" class="nav-link">Community</a>
+
+            <!-- SHOPPING CART -->
+            <div class="nav-item cart-menu">
+                <button class="nav-button cart-button" id="cartButton"
+                        type="button" aria-expanded="false" aria-controls="cartPanel">
+                    Shopping Cart
+                </button>
+
+                <div class="nav-panel cart-panel" id="cartPanel">
+                    <h3>Your Shopping Cart</h3>
+                    <div class="empty-cart">
+                        <span class="cart-symbol">♡</span>
+                        <p>Your cart is empty.</p>
+                        <span>Find a book you love!</span>
+                    </div>
+                    <a href="../exploring-page/cart.html" class="shopping-link" target="_blank">
+                        View Shopping Cart
+                    </a>
+                    <a href="../exploring-page/bookstore.html#bestsellers" class="continue-shopping">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="logo">Novel Heaven</h2>
+    </nav>
+
+    <hr class="line">
+
+    <!-- HERO SECTION -->
+    <section class="header">
+        <div class="hero-animation">
+            <lottie-player src="../../ani.json"
+                background="transparent"
+                speed="1"
+                loop
+                autoplay>
+            </lottie-player>
+        </div>
+
+        <header class="hero-content">
+            <span class="hero-eyebrow">A LITTLE PLACE FOR BOOK LOVERS</span>
+            <h1>Novel Heaven</h1>
+            <h2>
+                Browse our collection of pre-loved novels,
+                <br>
+                find second hand books and novels!
+            </h2>
+            <p class="hero-note">Every old book has a new story waiting to begin.</p>
+
+            <a href="../exploring-page/bookstore.html" target="_blank" class="store-button">
+                Explore the Bookstore ↗
+            </a>
+        </header>
+    </section>
+
+    <!-- JAVASCRIPT: DROPDOWNS + CALENDAR -->
+    <script>
+        const homeButton = document.getElementById("homeButton");
+        const homePanel = document.getElementById("homePanel");
+        const cartButton = document.getElementById("cartButton");
+        const cartPanel = document.getElementById("cartPanel");
+
+        function closeMenus() {
+            homePanel.classList.remove("show");
+            cartPanel.classList.remove("show");
+            homeButton.setAttribute("aria-expanded", "false");
+            cartButton.setAttribute("aria-expanded", "false");
+        }
+
+        homeButton.addEventListener("click", function(event) {
+            event.stopPropagation();
+            const isOpen = !homePanel.classList.contains("show");
+            closeMenus();
+
+            if (isOpen) {
+                homePanel.classList.add("show");
+                homeButton.setAttribute("aria-expanded", "true");
+            }
+        });
+
+        cartButton.addEventListener("click", function(event) {
+            event.stopPropagation();
+            const isOpen = !cartPanel.classList.contains("show");
+            closeMenus();
+
+            if (isOpen) {
+                cartPanel.classList.add("show");
+                cartButton.setAttribute("aria-expanded", "true");
+            }
+        });
+
+        homePanel.addEventListener("click", function(event) {
+            event.stopPropagation();
+        });
+
+        cartPanel.addEventListener("click", function(event) {
+            event.stopPropagation();
+        });
+
+        document.addEventListener("click", closeMenus);
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") closeMenus();
+        });
+
+        // CALENDAR
+        const monthYear = document.getElementById("monthYear");
+        const calendarDates = document.getElementById("calendarDates");
+        let calendarDate = new Date();
+
+        function createCalendar() {
+            const year = calendarDate.getFullYear();
+            const month = calendarDate.getMonth();
+
+            monthYear.textContent = calendarDate.toLocaleDateString("en-US", {
+                month: "long",
+                year: "numeric"
+            });
+
+            calendarDates.innerHTML = "";
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const lastDate = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDate = document.createElement("span");
+                emptyDate.setAttribute("aria-hidden", "true");
+                calendarDates.appendChild(emptyDate);
+            }
+
+            const today = new Date();
+
+            for (let day = 1; day <= lastDate; day++) {
+                const date = document.createElement("span");
+                date.textContent = day;
+
+                if (
+                    day === today.getDate() &&
+                    month === today.getMonth() &&
+                    year === today.getFullYear()
+                ) {
+                    date.classList.add("today");
+                    date.setAttribute("aria-current", "date");
+                }
+
+                calendarDates.appendChild(date);
+            }
+        }
+
+        document.getElementById("prevMonth").addEventListener("click", function(event) {
+            event.stopPropagation();
+            calendarDate.setDate(1);
+            calendarDate.setMonth(calendarDate.getMonth() - 1);
+            createCalendar();
+        });
+
+        document.getElementById("nextMonth").addEventListener("click", function(event) {
+            event.stopPropagation();
+            calendarDate.setDate(1);
+            calendarDate.setMonth(calendarDate.getMonth() + 1);
+            createCalendar();
+        });
+
+        createCalendar();
+    </script>
+</body>
+</html>
